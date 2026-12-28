@@ -525,3 +525,115 @@ footer.site a,.hero a,.strip a,.alert-box a,.newsletter a,.cta a{color:#fff}
  .hero{padding:32px 0 28px}
  .region-chip{font-size:16px;padding:12px 10px}
 }
+
+/* ===== Theme v4: dark mode pura page — every surface switches =====
+   v3 ke baad kuch hisse dark mode me light reh jate the: category tiles
+   (pastel), hero search box (white), Assam region chip, takeaways,
+   official-strip pills, badge/tag variants, closed deadline box aadi.
+   Neeche har component ka dark version hai; light mode untouched. */
+html{color-scheme:light;background:var(--bg)}
+html[data-theme="dark"]{color-scheme:dark}
+body,.card,.cat-tile,.region-chip,.fchip,.pill-btn,.org-chip,.chips a,
+.official-strip a,.share a,.filters,.article,details.faq,.note,.takeaways,
+.author-box,.hero-search,.sf-search input,.sf-search select,input,select,
+.modal,.modal-tile,.bell-panel,.suggest-box,.bottom-nav,.table-wrap,
+.job-meta div,.tag,.badge,.post-deadline,header.site,.hero,footer.site{
+ transition:background-color .25s ease,color .25s ease,border-color .25s ease}
+/* Header / hero / footer: light mode me navy, dark mode me aur gehra
+   navy — toggle par pura page badla hua dikhe. */
+html[data-theme="dark"] header.site{background:linear-gradient(90deg,#02081a,#061633 55%,#0a1f44)}
+html[data-theme="dark"] .hero{background:
+ radial-gradient(820px 400px at 88% -12%,rgba(249,115,22,.3),transparent 60%),
+ radial-gradient(700px 380px at 4% 112%,rgba(21,128,61,.38),transparent 60%),
+ linear-gradient(120deg,#02081a,#061633 52%,#0a1f44)}
+html[data-theme="dark"] footer.site{background:linear-gradient(180deg,#061633,#01040f)}
+html[data-theme="dark"] .alert-box,html[data-theme="dark"] .newsletter,
+html[data-theme="dark"] .cta{background:linear-gradient(135deg,#02081a,#0a1f44);
+ border:1px solid var(--border)}
+html[data-theme="dark"] .menu-btn{background:rgba(255,255,255,.14);color:#fff;
+ border:1px solid rgba(255,255,255,.4)}
+html[data-theme="dark"] .lang-toggle button.active{background:var(--saffron);color:#1c0d00}
+html[data-theme="dark"] .btn.alt{background:var(--surface2);color:#ffedd5;
+ border:1.5px solid var(--saffron)}
+html[data-theme="dark"] .pop-chip:hover{background:rgba(249,115,22,.3);color:#ffedd5}
+/* Hero search: white box ki jagah dark surface */
+html[data-theme="dark"] .hero-search{background:var(--surface);
+ box-shadow:0 18px 44px rgba(0,0,0,.55)}
+html[data-theme="dark"] .hero-search input{color:var(--text)}
+html[data-theme="dark"] .sf-field label{color:#bfdbfe}
+html[data-theme="dark"] .sf-search .sf-field input,
+html[data-theme="dark"] .sf-search .sf-field select{background:var(--surface2);
+ color:var(--text);border-color:var(--border)}
+html[data-theme="dark"] input::placeholder{color:var(--muted)}
+/* Category tiles: pastel ki jagah deep tinted dark, text light */
+html[data-theme="dark"] .cat-tile{color:var(--text);border:1px solid var(--border)}
+html[data-theme="dark"] .cat-tile small{color:var(--muted)}
+html[data-theme="dark"] .cat-tile .cat-icon{background:rgba(255,255,255,.12);
+ box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+html[data-theme="dark"] .cat-tile:nth-child(6n+1){background:#12291c}
+html[data-theme="dark"] .cat-tile:nth-child(6n+2){background:#13233f}
+html[data-theme="dark"] .cat-tile:nth-child(6n+3){background:#2e1622}
+html[data-theme="dark"] .cat-tile:nth-child(6n+4){background:#201a3d}
+html[data-theme="dark"] .cat-tile:nth-child(6n+5){background:#2e2410}
+html[data-theme="dark"] .cat-tile:nth-child(6n+6){background:#0f2a2a}
+/* Region chips + sections */
+html[data-theme="dark"] .region-chip.assam{background:linear-gradient(135deg,#12291c,#173a26);
+ color:#86efac;border-color:#22c55e}
+html[data-theme="dark"] .region-chip .n{background:rgba(255,255,255,.16);color:#fff}
+html[data-theme="dark"] .region-sec.assam-sec{background:linear-gradient(180deg,rgba(34,197,94,.13),transparent)}
+html[data-theme="dark"] .region-sec.india-sec{background:linear-gradient(180deg,rgba(249,115,22,.16),rgba(59,91,158,.14),transparent)}
+/* Chips, pills, filters */
+html[data-theme="dark"] .fchip.active{background:var(--navy2);border-color:var(--saffron)}
+html[data-theme="dark"] .pill-btn{border-color:#3b5b9e}
+html[data-theme="dark"] .official-strip a{background:var(--surface);color:var(--text);
+ border-color:var(--border)}
+html[data-theme="dark"] .modal-clear{color:#93c5fd;border-color:#3b5b9e}
+html[data-theme="dark"] .bell-item b.soon{color:#fbbf24}
+html[data-theme="dark"] .bell-item b.urgent{color:#f87171}
+/* Tags + badges: har variant ka dark tint */
+html[data-theme="dark"] .tag{background:#16263f;color:#93c5fd}
+html[data-theme="dark"] .tag.red{background:#3a1717;color:#fca5a5}
+html[data-theme="dark"] .tag.gold{background:#38300f;color:#fde68a}
+html[data-theme="dark"] .tag.loc{background:#1d2440;color:#c4b5fd}
+html[data-theme="dark"] .tag.region-india{background:#0a1f44;color:#fdba74}
+html[data-theme="dark"] .badge{background:#16263f;color:#93c5fd}
+html[data-theme="dark"] .hero .badge{background:rgba(249,115,22,.22);color:#ffedd5}
+html[data-theme="dark"] .badge.private{background:#1d2440;color:#c4b5fd}
+html[data-theme="dark"] .badge.example{background:#3a1717;color:#fca5a5}
+/* Boxes: note, takeaways, deadline, author, card image placeholder */
+html[data-theme="dark"] .note{background:#2e2410;border-color:#7c5a16;color:var(--text)}
+html[data-theme="dark"] .takeaways{background:#2e2410;color:var(--text)}
+html[data-theme="dark"] .post-deadline.closed{background:#1c2739;color:#b6c2da;
+ border-left-color:#64748b}
+html[data-theme="dark"] .card-img{background:var(--surface2)}
+html[data-theme="dark"] .deadline-badge.open{background:#15803d}
+html[data-theme="dark"] .deadline-badge.closed{background:#475569}
+/* Card CTA dark me saffron taaki navy card par saaf dikhe */
+html[data-theme="dark"] .card-cta{background:linear-gradient(135deg,#f97316,#ea580c);
+ box-shadow:0 8px 20px rgba(234,88,12,.4)}
+html[data-theme="dark"] .card-cta:hover{box-shadow:0 12px 26px rgba(234,88,12,.55)}
+html[data-theme="dark"] .card-cta.guide-cta{background:linear-gradient(135deg,#16a34a,#15803d);
+ box-shadow:0 8px 20px rgba(21,128,61,.4)}
+html[data-theme="dark"] .load-more{background:linear-gradient(135deg,#f97316,#ea580c)}
+/* Tables: zebra rows dono mode me, text/border theme se */
+.table-wrap tbody tr:nth-child(even){background:var(--surface2)}
+html[data-theme="dark"] td{color:var(--text)}
+html[data-theme="dark"] .table-wrap{box-shadow:none}
+/* Bottom nav + drawer + floating */
+@media(max-width:819px){
+ html[data-theme="dark"] .bottom-nav a:hover,
+ html[data-theme="dark"] .bottom-nav a:active{color:#fb923c}
+ html[data-theme="dark"] nav.main{background:linear-gradient(180deg,#061633,#02081a)}
+ html[data-theme="dark"] .nav-backdrop{background:rgba(1,4,15,.7)}
+}
+html[data-theme="dark"] .modal-backdrop{background:rgba(1,4,15,.72)}
+html[data-theme="dark"] .card{box-shadow:0 4px 18px rgba(0,0,0,.4)}
+html[data-theme="dark"] .card:hover{box-shadow:0 14px 32px rgba(0,0,0,.55)}
+html[data-theme="dark"] .cat-tile:hover{box-shadow:0 12px 26px rgba(0,0,0,.5)}
+/* Contrast fixes (dono mode 4.5+): light tag/meta-last gehra,
+   dark CTA gradient ka gehra sire taaki safed text saaf padhe. */
+.tag{color:#14532d}
+.card .job-meta .meta-last dd{color:#c2410c}
+html[data-theme="dark"] .card .job-meta .meta-last dd{color:#fb923c}
+html[data-theme="dark"] .card-cta{background:linear-gradient(135deg,#ea580c,#c2410c)}
+html[data-theme="dark"] .load-more{background:linear-gradient(135deg,#ea580c,#c2410c)}
