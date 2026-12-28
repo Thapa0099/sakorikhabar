@@ -74,10 +74,13 @@ function refreshSavedUI(){
 function card(p){
   var pre=prefix(),dl=deadline(p),on=isSaved(p.id);
   var badge=dl?'<span class="deadline-badge '+dl.cls+'">'+esc(dl.label)+'</span>':'';
+  var regionTag=p.region==='all-india'
+    ?'<span class="tag region-india">🇮🇳 '+T('সমগ্ৰ ভাৰত','All India')+'</span>'
+    :'<span class="tag region-assam">🦏 '+T('অসম','Assam')+'</span>';
   return '<article class="card job-card">'
     +'<div class="card-media"><img class="card-img" src="'+pre+esc(p.image)+'" alt="'
     +esc(pick(p,'tag'))+' — SakoriKhabar" width="1200" height="630" loading="lazy"></div>'
-    +'<div class="chip-row"><span class="tag">'+esc(pick(p,'tag'))+'</span>'
+     +'<div class="chip-row">'+regionTag+'<span class="tag">'+esc(pick(p,'tag'))+'</span>'
     +'<span class="tag loc">📍 '+esc(pick(p,'location'))+'</span>'+badge
     +'<button type="button" class="save-btn'+(on?' saved':'')+'" data-save="'+esc(p.id)
     +'" aria-pressed="'+on+'" aria-label="'+esc(T('চাকৰি সংৰক্ষণ কৰক','Save this job'))
@@ -99,7 +102,7 @@ function emptyMsg(){return '<div class="note">'+T(
   'No posts match this filter yet. Try another filter.')+'</div>';}
 
 /* ---------- filtering ---------- */
-var state={chip:'all',district:'',qual:'',category:'',q:'',shown:6};
+var state={chip:'all',district:'',qual:'',category:'',region:'',q:'',shown:6};
 function openPosts(){return posts.filter(function(p){return isOpen(p);});}
 function applyFilters(list){
   var now=new Date();
@@ -114,9 +117,10 @@ function applyFilters(list){
     if(state.district&&!(p.district===state.district||p.district==='all'))return false;
     if(state.qual&&!(p.qualification===state.qual||p.qualification==='any'))return false;
     if(state.category&&p.category!==state.category)return false;
+    if(state.region&&(p.region||'assam')!==state.region)return false;
     if(state.q){var hay=(p.title+' '+(p.titleEn||'')+' '+p.summary+' '+(p.summaryEn||'')
       +' '+p.tag+' '+(p.tagEn||'')+' '+p.location+' '+(p.locationEn||'')
-      +' '+(p.org||'')+' '+(p.orgEn||'')+' '+p.category).toLowerCase();
+      +' '+(p.org||'')+' '+(p.orgEn||'')+' '+p.category+' '+(p.region||'')).toLowerCase();
       if(hay.indexOf(state.q.toLowerCase())<0)return false;}
     return true;
   });
@@ -136,7 +140,9 @@ function chipCounts(){
     result:posts.filter(function(p){return p.type==='result';}).length,
     admit:posts.filter(function(p){return p.type==='admit';}).length,
     scheme:posts.filter(function(p){return p.type==='scheme';}).length,
-    scholarship:posts.filter(function(p){return p.type==='scheme'&&/scholarship|বৃত্তি/i.test(p.title+' '+(p.tag||''));}).length
+    scholarship:posts.filter(function(p){return p.type==='scheme'&&/scholarship|বৃত্তি/i.test(p.title+' '+(p.tag||''));}).length,
+    assam:openPosts().filter(function(p){return (p.region||'assam')==='assam';}).length,
+    'all-india':openPosts().filter(function(p){return p.region==='all-india';}).length
   };
 }
 
@@ -162,6 +168,18 @@ function renderStatic(){
       .sort(function(a,b){return daysLeft(a)-daysLeft(b);});
     else if(kind==='latest-jobs')list=list.filter(function(p){
       return p.type==='job'||p.type==='scheme'||p.type==='guide';});
+    else if(kind==='assam-jobs'||kind==='all-india-jobs'){
+      var region=kind==='assam-jobs'?'assam':'all-india';
+      list=list.filter(function(p){return (p.region||'assam')===region
+        &&(p.type==='job'||p.type==='scheme')&&isOpen(p,now);})
+        .sort(function(a,b){return daysLeft(a)-daysLeft(b);}).slice(0,6);
+      if(!list.length){el.innerHTML='<div class="note region-soon">'
+        +(region==='all-india'
+          ?T('🇮🇳 All India চাকৰি জলদি আহি আছে — SSC, Railway, Bank, Defence, UPSC ৰ যাচাই কৰা পোষ্ট প্ৰতিদিনে যোগ হ’ব।',
+              '🇮🇳 All India jobs coming soon — verified SSC, Railway, Bank, Defence and UPSC posts will be added daily.')
+          :T('এতিয়া কোনো live অসম চাকৰি নাই।','No live Assam jobs right now.'))
+        +'</div>';refreshSavedUI();return;}
+    }
     else if(kind==='news')list=list.filter(function(p){return p.type==='article';});
     else if(kind==='guides')list=list.filter(function(p){
       return p.type==='guide'||p.type==='article';});
@@ -192,7 +210,10 @@ var QUALS=[['10th','দশম শ্ৰেণী উত্তীৰ্ণ','10th
  ['graduate','স্নাতক','Graduate'],['any','যিকোনো যোগ্যতা','Any Qualification']];
 var CATS=[['apsc','APSC','APSC'],['adre','ADRE','ADRE'],['police','অসম আৰক্ষী','Assam Police'],
  ['teacher','শিক্ষক','Teacher'],['health','স্বাস্থ্য','Health'],['bank-railway','বেংক আৰু ৰেলৱে','Bank & Railway'],
- ['schemes','চৰকাৰী আঁচনি','Govt Schemes'],['news','খবৰ / গাইড','News / Guides']];
+ ['schemes','চৰকাৰী আঁচনি','Govt Schemes'],['news','খবৰ / গাইড','News / Guides'],
+ ['ssc','SSC (All India)','SSC (All India)'],['railway','Railway (All India)','Railway (All India)'],
+ ['bank','Bank (All India)','Bank (All India)'],['defence','Defence (All India)','Defence (All India)'],
+ ['upsc','UPSC (All India)','UPSC (All India)']];
 /* Modal counts = live (open) posts only: guides/articles have no last
    date and expired posts are closed, so neither inflates the numbers.
    'All Assam' / 'Any qualification' count every live post and act as
@@ -277,6 +298,12 @@ function syncFilterUI(){
   document.querySelectorAll('[data-chip-count]').forEach(function(el){
     var k=el.getAttribute('data-chip-count');
     if(counts[k]!==undefined)el.textContent=counts[k];});
+  document.querySelectorAll('[data-region-chip]').forEach(function(b){
+    var on=b.getAttribute('data-region-chip')===state.region;
+    b.classList.toggle('active',on);b.setAttribute('aria-pressed',on);});
+  document.querySelectorAll('[data-region-count]').forEach(function(el){
+    var k=el.getAttribute('data-region-count');
+    if(counts[k]!==undefined)el.textContent=counts[k];});
 }
 
 /* ---------- jobs page ---------- */
@@ -296,6 +323,7 @@ function initJobs(){
   if(params.get('dist')&&dist)dist.value=params.get('dist');
   if(params.get('type')&&type)type.value=params.get('type');
   if(params.get('filter'))state.chip=params.get('filter');
+  if(params.get('region'))state.region=params.get('region');
   runJobs=function(){
     state.q=q.value.trim();state.category=cat?cat.value:'';
     state.qual=qual?qual.value:'';state.district=dist?dist.value:'';
@@ -498,7 +526,10 @@ function suggestions(q){
   });
   return out;
 }
-var POPULAR=[['APSC','jobs.html?q=APSC'],['Assam Police','jobs.html?q=Assam+Police'],
+var POPULAR=[['🦏 Assam Jobs','jobs.html?region=assam'],['🇮🇳 All India Jobs','jobs.html?region=all-india'],
+ ['APSC','jobs.html?q=APSC'],['Assam Police','jobs.html?q=Assam+Police'],
+ ['SSC','jobs.html?cat=ssc'],['Railway','jobs.html?cat=railway'],
+ ['Bank','jobs.html?cat=bank'],['UPSC','jobs.html?cat=upsc'],['Defence','jobs.html?cat=defence'],
  ['Teacher','jobs.html?cat=teacher'],['ADRE','jobs.html?q=ADRE'],
  ['Scholarship','jobs.html?filter=scholarship'],['10th Pass','jobs.html?qual=10th'],
  ['Graduate','jobs.html?qual=graduate'],['Guwahati','jobs.html?dist=kamrup']];
@@ -508,6 +539,11 @@ var CAT_TILES=[['👩‍🏫','teacher','শিক্ষক চাকৰি','Te
  ['🏦','bank-railway','বেংক আৰু ৰেলৱে','Bank & Railway','jobs.html?cat=bank-railway'],
  ['🏛️','apsc','APSC','APSC','jobs.html?cat=apsc'],
  ['📝','adre','ADRE','ADRE','jobs.html?cat=adre'],
+ ['📋','ssc','SSC (All India)','SSC (All India)','jobs.html?cat=ssc'],
+ ['🚆','railway','Railway (All India)','Railway (All India)','jobs.html?cat=railway'],
+ ['🏦','bank','Bank (All India)','Bank (All India)','jobs.html?cat=bank'],
+ ['🪖','defence','Defence (All India)','Defence (All India)','jobs.html?cat=defence'],
+ ['🏛️','upsc','UPSC (All India)','UPSC (All India)','jobs.html?cat=upsc'],
  ['🎓','scholarship','বৃত্তি','Scholarship','jobs.html?filter=scholarship'],
  ['📊','result','ফলাফল','Results','results.html'],
  ['🪪','admit','প্ৰৱেশ পত্ৰ','Admit Card','admit-card.html']];
@@ -529,7 +565,10 @@ function orgList(){
 function statsData(){
   var districts={};openPosts().forEach(function(p){if(p.district&&p.district!=='all')districts[p.district]=1;});
   var cats={};posts.forEach(function(p){cats[p.category]=1;});
-  return{live:openPosts().length,categories:Object.keys(cats).length,
+  return{live:openPosts().length,
+    assam:openPosts().filter(function(p){return (p.region||'assam')==='assam';}).length,
+    allIndia:openPosts().filter(function(p){return p.region==='all-india';}).length,
+    categories:Object.keys(cats).length,
     districts:Object.keys(districts).length,total:posts.length};
 }
 function recommended(limit){
@@ -560,14 +599,16 @@ function renderSearchFirst(){
   document.querySelectorAll('[data-sf="stats"]').forEach(function(el){
     var st=statsData();
     el.innerHTML='<div class="stat"><b>'+st.live+'</b><span>'+esc(T(st.live===1?'টা live পোষ্ট':'live পোষ্ট',st.live===1?'Live post':'Live posts'))+'</span></div>'
-      +'<div class="stat"><b>'+st.categories+'</b><span>'+esc(T('বিভাগ','Categories'))+'</span></div>'
-      +'<div class="stat"><b>'+st.districts+'</b><span>'+esc(T('জিলা সামৰি','Districts covered'))+'</span></div>'
+      +'<div class="stat"><b>'+st.assam+'</b><span>'+esc(T('🦏 অসম live পোষ্ট','🦏 Assam live posts'))+'</span></div>'
+      +'<div class="stat"><b>'+st.allIndia+'</b><span>'+esc(T('🇮🇳 All India live পোষ্ট','🇮🇳 All India live posts'))+'</span></div>'
       +'<div class="stat"><b>✓</b><span>'+esc(T('চৰকাৰী অধিসূচনাৰ পৰা যাচাই কৰা','Verified from official notification'))+'</span></div>';
   });
   document.querySelectorAll('[data-sf="cat-tiles"]').forEach(function(el){
     el.innerHTML=CAT_TILES.map(function(t){
+      var n=tileCount(t[1]);
       return '<a class="cat-tile" href="'+pre+t[4]+'"><span class="cat-icon" aria-hidden="true">'+t[0]
-        +'</span><b>'+esc(T(t[2],t[3]))+'</b><small>'+livePosts(tileCount(t[1]))+'</small></a>';}).join('');
+        +'</span><b>'+esc(T(t[2],t[3]))+'</b><small>'
+        +(n>0?livePosts(n):esc(T('জলদি আহি আছে','Coming soon')))+'</small></a>';}).join('');
   });
   document.querySelectorAll('[data-sf="qual-tiles"]').forEach(function(el){
     el.innerHTML=QUALS.filter(function(d){return d[0]!=='any';}).map(function(d){
@@ -673,7 +714,7 @@ function initSearchFirst(){
   });
   var clear=document.getElementById('clear-filters');
   if(clear)clear.addEventListener('click',function(){
-    state.chip='all';state.district='';state.qual='';state.category='';state.q='';jobsShown=9;
+    state.chip='all';state.district='';state.qual='';state.category='';state.region='';state.q='';jobsShown=9;
     ['job-search','f-cat','f-qual','f-dist','f-type'].forEach(function(id){
       var el=document.getElementById(id);if(el)el.value='';});
     syncFilterUI();renderJobs();
@@ -723,6 +764,14 @@ document.addEventListener('DOMContentLoaded',function(){
     b.addEventListener('click',function(){
       state.chip=b.getAttribute('data-chip');state.shown=6;jobsShown=9;
       syncFilterUI();renderHome();renderJobs();
+    });});
+  document.querySelectorAll('[data-region-chip]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var v=b.getAttribute('data-region-chip');
+      state.region=(state.region===v)?'':v;state.shown=6;jobsShown=9;
+      syncFilterUI();renderHome();renderJobs();
+      var g=homeGrid||document.getElementById('job-results');
+      if(g)g.scrollIntoView({behavior:'smooth',block:'start'});
     });});
   document.querySelectorAll('[data-modal-open]').forEach(function(b){
     b.addEventListener('click',function(){openModal(b.getAttribute('data-modal-open'));});});
