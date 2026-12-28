@@ -24,3 +24,9 @@
 - Private job ho to "Private" badge saaf lagao, govt se alag rakho
 - Har post par: Verified by Vicky, published + updated date, official link, breadcrumbs, featured image
 - Ek notification = ek URL. Duplicate slug (-2, -3) mat banao
+
+## English / Assamese toggle (28 Dec 2026 se)
+- Header me অসমীয়া | English toggle hai, choice localStorage `sakori-lang` me save hoti hai, default Assamese.
+- Purane pages `assets/i18n.js` dictionary se translate hote hain. Naya Assamese text jodo to uska English `assets/i18n.js` DICT me bhi jodo.
+- Naye job/scheme posts me main content do blocks me rakho: `<div data-lang="as">...</div>` aur `<div data-lang="en" hidden>...</div>` (jobs/ ke existing posts dekho).
+- `assets/posts.js` entry me titleEn, summaryEn, locationEn, vacanciesEn, lastDateEn, tagEn zaroor do.
