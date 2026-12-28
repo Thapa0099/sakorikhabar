@@ -416,3 +416,6 @@ img,video,iframe,svg{max-width:100%}
 @container (min-width:520px){
  .card .job-meta{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
+
+/* Footer social links */
+.social-links a{font-weight:700}
