@@ -206,6 +206,7 @@ function countFor(kind,val){
     return p.category===val;
   }).length;
 }
+function livePosts(n){return n+' '+T(n===1?'টা live পোষ্ট':'live পোষ্ট',n===1?'live post':'live posts');}
 function openModal(kind){
   closeModal();
   var data=kind==='district'?DISTRICTS:kind==='qual'?QUALS:CATS;
@@ -216,7 +217,7 @@ function openModal(kind){
     var n=countFor(kind,d[0]);
     var v=(kind==='district'&&d[0]==='all')||(kind==='qual'&&d[0]==='any')?'':d[0];
     return '<button type="button" class="modal-tile" data-modal-kind="'+kind+'" data-modal-val="'
-      +esc(v)+'"><span>'+esc(T(d[1],d[2]))+'</span><b>'+n+' '+T('live পোষ্ট','live posts')+'</b></button>';
+      +esc(v)+'"><span>'+esc(T(d[1],d[2]))+'</span><b>'+livePosts(n)+'</b></button>';
   }).join('');
   var wrap=document.createElement('div');
   wrap.className='modal-backdrop';wrap.id='sakori-modal';
@@ -540,7 +541,7 @@ function renderSearchFirst(){
   });
   document.querySelectorAll('[data-sf="stats"]').forEach(function(el){
     var st=statsData();
-    el.innerHTML='<div class="stat"><b>'+st.live+'</b><span>'+esc(T('live পোষ্ট','Live posts'))+'</span></div>'
+    el.innerHTML='<div class="stat"><b>'+st.live+'</b><span>'+esc(T(st.live===1?'টা live পোষ্ট':'live পোষ্ট',st.live===1?'Live post':'Live posts'))+'</span></div>'
       +'<div class="stat"><b>'+st.categories+'</b><span>'+esc(T('বিভাগ','Categories'))+'</span></div>'
       +'<div class="stat"><b>'+st.districts+'</b><span>'+esc(T('জিলা সামৰি','Districts covered'))+'</span></div>'
       +'<div class="stat"><b>✓</b><span>'+esc(T('চৰকাৰী অধিসূচনাৰ পৰা যাচাই কৰা','Verified from official notification'))+'</span></div>';
@@ -548,24 +549,23 @@ function renderSearchFirst(){
   document.querySelectorAll('[data-sf="cat-tiles"]').forEach(function(el){
     el.innerHTML=CAT_TILES.map(function(t){
       return '<a class="cat-tile" href="'+pre+t[4]+'"><span class="cat-icon" aria-hidden="true">'+t[0]
-        +'</span><b>'+esc(T(t[2],t[3]))+'</b><small>'+tileCount(t[1])+' '
-        +esc(T('live পোষ্ট','live posts'))+'</small></a>';}).join('');
+        +'</span><b>'+esc(T(t[2],t[3]))+'</b><small>'+livePosts(tileCount(t[1]))+'</small></a>';}).join('');
   });
   document.querySelectorAll('[data-sf="qual-tiles"]').forEach(function(el){
     el.innerHTML=QUALS.filter(function(d){return d[0]!=='any';}).map(function(d){
       return '<a class="cat-tile small" href="'+pre+'jobs.html?qual='+d[0]+'"><b>'+esc(T(d[1],d[2]))
-        +'</b><small>'+countFor('qual',d[0])+' '+esc(T('live পোষ্ট','live posts'))+'</small></a>';}).join('');
+        +'</b><small>'+livePosts(countFor('qual',d[0]))+'</small></a>';}).join('');
   });
   document.querySelectorAll('[data-sf="district-tiles"]').forEach(function(el){
     el.innerHTML=DISTRICTS.filter(function(d){return d[0]!=='all';}).map(function(d){
       return '<a class="cat-tile small" href="'+pre+'jobs.html?dist='+d[0]+'"><b>📍 '+esc(T(d[1],d[2]))
-        +'</b><small>'+countFor('district',d[0])+' '+esc(T('live পোষ্ট','live posts'))+'</small></a>';}).join('');
+        +'</b><small>'+livePosts(countFor('district',d[0]))+'</small></a>';}).join('');
   });
   document.querySelectorAll('[data-sf="org-strip"]').forEach(function(el){
     var orgs=orgList();
     el.innerHTML=orgs.length?orgs.map(function(o){
       return '<a class="org-chip" href="'+pre+'jobs.html?q='+encodeURIComponent(o.orgEn)+'">🏢 <b>'
-        +esc(en()?o.orgEn:o.org)+'</b><small>'+o.n+' '+esc(T('live পোষ্ট','live posts'))+'</small></a>';}).join('')
+        +esc(en()?o.orgEn:o.org)+'</b><small>'+livePosts(o.n)+'</small></a>';}).join('')
       :emptyMsg();
   });
   document.querySelectorAll('[data-sf="recommended"]').forEach(function(el){
