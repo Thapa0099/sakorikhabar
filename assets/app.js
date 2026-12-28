@@ -86,13 +86,13 @@ function card(p){
     +'<h3><a href="'+pre+esc(p.url)+'">'+esc(pick(p,'title'))+'</a></h3>'
     +(p.org?'<p class="card-org">🏢 '+esc(pick(p,'org'))+'</p>':'')
     +'<p class="excerpt">'+esc(pick(p,'summary'))+'</p>'
-    +'<dl class="job-meta"><div><dt>'+T('স্থান','Location')+'</dt><dd>'+esc(pick(p,'location'))
-    +'</dd></div><div><dt>'+T('যোগ্যতা','Qualification')+'</dt><dd>'+esc(qualLabel(p.qualification))
-    +'</dd></div><div><dt>'+T('পদ / ধৰণ','Posts / Type')+'</dt><dd>'+esc(pick(p,'vacancies'))
-    +'</dd></div><div><dt>'+T('শেষ তাৰিখ','Last Date')+'</dt><dd>'+esc(pick(p,'lastDate'))+'</dd></div></dl>'
-    +'<p class="card-foot"><a class="details-link" href="'+pre+esc(p.url)+'">'
-    +T('সম্পূৰ্ণ তথ্য চাওক','View full details')+' →</a>'
-    +'<span class="meta">Verified by SakoriKhabar</span></p></article>';
+    +'<dl class="job-meta"><div><dt>📍 '+T('স্থান','Location')+'</dt><dd>'+esc(pick(p,'location'))
+    +'</dd></div><div><dt>🎓 '+T('যোগ্যতা','Qualification')+'</dt><dd>'+esc(qualLabel(p.qualification))
+    +'</dd></div><div><dt>💼 '+T('পদ / ধৰণ','Posts / Type')+'</dt><dd>'+esc(pick(p,'vacancies'))
+    +'</dd></div><div class="meta-last"><dt>⏰ '+T('শেষ তাৰিখ','Last Date')+'</dt><dd>'+esc(pick(p,'lastDate'))+'</dd></div></dl>'
+    +((p.type==='guide'||p.type==='article')
+      ?'<a class="card-cta guide-cta" href="'+pre+esc(p.url)+'">'+T('গাইড পঢ়ক','Read Guide')+' →</a></article>'
+      :'<a class="card-cta" href="'+pre+esc(p.url)+'">'+T('বিৱৰণ আৰু আবেদন','Details & Apply')+' →</a></article>');
 }
 function emptyMsg(){return '<div class="note">'+T(
   'এই filter ত এতিয়া কোনো পোষ্ট নাই। আন filter চেষ্টা কৰক।',
