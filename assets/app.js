@@ -13,6 +13,11 @@ function prefix(){var p=location.pathname;
 function esc(s){return String(s==null?'':s).replace(/[&<>\"']/g,function(c){
   return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 function pick(p,f){return en()?(p[f+'En']||p[f]):p[f];}
+function qualLabel(q){
+  var m={'10th':T('দশম শ্ৰেণী উত্তীৰ্ণ','10th Pass'),'12th':T('দ্বাদশ শ্ৰেণী উত্তীৰ্ণ','12th Pass'),
+    'graduate':T('স্নাতক','Graduate'),'any':T('যিকোনো যোগ্যতা','Any Qualification')};
+  return m[q]||q||'—';
+}
 
 /* ---------- dates / deadline ---------- */
 var MONTHS={jan:0,feb:1,mar:2,apr:3,may:4,jun:5,jul:6,aug:7,sep:8,oct:9,nov:10,dec:11};
@@ -79,8 +84,11 @@ function card(p){
     +'"><span aria-hidden="true">🔖</span><span class="save-label">'
     +esc(on?T('সংৰক্ষিত','Saved'):T('সংৰক্ষণ কৰক','Save'))+'</span></button></div>'
     +'<h3><a href="'+pre+esc(p.url)+'">'+esc(pick(p,'title'))+'</a></h3>'
+    +(p.org?'<p class="card-org">🏢 '+esc(pick(p,'org'))+'</p>':'')
     +'<p class="excerpt">'+esc(pick(p,'summary'))+'</p>'
-    +'<dl class="job-meta"><div><dt>'+T('পদ / ধৰণ','Posts / Type')+'</dt><dd>'+esc(pick(p,'vacancies'))
+    +'<dl class="job-meta"><div><dt>'+T('স্থান','Location')+'</dt><dd>'+esc(pick(p,'location'))
+    +'</dd></div><div><dt>'+T('যোগ্যতা','Qualification')+'</dt><dd>'+esc(qualLabel(p.qualification))
+    +'</dd></div><div><dt>'+T('পদ / ধৰণ','Posts / Type')+'</dt><dd>'+esc(pick(p,'vacancies'))
     +'</dd></div><div><dt>'+T('শেষ তাৰিখ','Last Date')+'</dt><dd>'+esc(pick(p,'lastDate'))+'</dd></div></dl>'
     +'<p class="card-foot"><a class="details-link" href="'+pre+esc(p.url)+'">'
     +T('সম্পূৰ্ণ তথ্য চাওক','View full details')+' →</a>'
@@ -107,7 +115,8 @@ function applyFilters(list){
     if(state.qual&&!(p.qualification===state.qual||p.qualification==='any'))return false;
     if(state.category&&p.category!==state.category)return false;
     if(state.q){var hay=(p.title+' '+(p.titleEn||'')+' '+p.summary+' '+(p.summaryEn||'')
-      +' '+p.tag+' '+p.location+' '+(p.locationEn||'')).toLowerCase();
+      +' '+p.tag+' '+(p.tagEn||'')+' '+p.location+' '+(p.locationEn||'')
+      +' '+(p.org||'')+' '+(p.orgEn||'')+' '+p.category).toLowerCase();
       if(hay.indexOf(state.q.toLowerCase())<0)return false;}
     return true;
   });
@@ -299,8 +308,8 @@ function initJobs(){
     else sortList(list);
     var page=list.slice(0,jobsShown);
     box.innerHTML=page.map(card).join('');
-    if(count)count.textContent=T(list.length+' টা পোষ্ট / গাইড দেখুওৱা হৈছে',
-      list.length+' posts / guides shown');
+    if(count)count.textContent=T(list.length+' টা চাকৰি পোৱা গ’ল',
+      list.length+' jobs found');
     if(empty)empty.style.display=list.length?'none':'block';
     if(more)more.hidden=list.length<=jobsShown;
     syncFilterUI();refreshSavedUI();
@@ -348,14 +357,16 @@ function initBell(){
       var old=document.getElementById('bell-panel');
       if(old){old.remove();btn.setAttribute('aria-expanded','false');return;}
       var now=new Date();
+      var prefs=alertPrefs();
       var list=posts.filter(function(p){var d=daysLeft(p,now);return d!==null&&d>=0&&d<=7;})
-        .sort(function(a,b){return daysLeft(a)-daysLeft(b);});
+        .sort(function(a,b){var ma=matchesPrefs(a,prefs)?0:1,mb=matchesPrefs(b,prefs)?0:1;
+          return ma-mb||daysLeft(a)-daysLeft(b);});
       var panel=document.createElement('div');
       panel.id='bell-panel';panel.className='bell-panel';panel.setAttribute('role','menu');
       panel.innerHTML='<h2>'+esc(T('⏳ শীঘ্ৰে শেষ হ’ব','⏳ Closing soon'))+'</h2>'
         +(list.length?list.map(function(p){var dl=deadline(p);
             return '<a class="bell-item" href="'+prefix()+esc(p.url)+'"><span>'
-              +esc(pick(p,'title'))+'</span><b class="'+dl.cls+'">'+esc(dl.label)+'</b></a>';}).join('')
+              +(matchesPrefs(p,prefs)?'⭐ ':'')+esc(pick(p,'title'))+'</span><b class="'+dl.cls+'">'+esc(dl.label)+'</b></a>';}).join('')
           :'<p>'+esc(T('অহা ৭ দিনত কোনো শেষ তাৰিখ নাই।','No deadlines in the next 7 days.'))+'</p>');
       btn.parentNode.appendChild(panel);
       btn.setAttribute('aria-expanded','true');
@@ -426,6 +437,232 @@ function initPostPage(){
   }
 }
 
+
+/* ---------- search-first (Naukri-style structure, original) ---------- */
+var RECENT_KEY='sakori-recent-searches',ALERT_KEY='sakori-alert-prefs';
+function recentSearches(){try{return JSON.parse(localStorage.getItem(RECENT_KEY)||'[]');}catch(e){return[];}}
+function saveRecent(q){
+  q=String(q||'').trim();if(!q)return recentSearches();
+  var list=recentSearches().filter(function(x){return x.toLowerCase()!==q.toLowerCase();});
+  list.unshift(q);list=list.slice(0,6);
+  try{localStorage.setItem(RECENT_KEY,JSON.stringify(list));}catch(e){}
+  return list;
+}
+function alertPrefs(){try{return JSON.parse(localStorage.getItem(ALERT_KEY)||'{}');}catch(e){return{};}}
+function saveAlertPrefs(prefs){
+  try{localStorage.setItem(ALERT_KEY,JSON.stringify(prefs));}catch(e){}
+  return prefs;
+}
+function matchesPrefs(p,prefs){
+  if(!prefs||(!prefs.qual&&!prefs.district))return false;
+  if(prefs.qual&&!(p.qualification===prefs.qual||p.qualification==='any'))return false;
+  if(prefs.district&&!(p.district===prefs.district||p.district==='all'))return false;
+  return true;
+}
+function suggestions(q){
+  q=String(q||'').trim().toLowerCase();if(q.length<2)return[];
+  var seen={},out=[];
+  function add(label,sub,query){
+    var k=label.toLowerCase();if(seen[k]||out.length>=8)return;seen[k]=1;
+    out.push({label:label,sub:sub,q:query});
+  }
+  posts.forEach(function(p){
+    var fields=[pick(p,'title'),p.titleEn||'',pick(p,'org'),p.orgEn||'',pick(p,'tag'),p.tagEn||'',
+      pick(p,'location'),p.locationEn||'',p.category];
+    var hit=fields.some(function(f){return f&&f.toLowerCase().indexOf(q)>-1;});
+    if(!hit)return;
+    if(p.org&&(p.org.toLowerCase().indexOf(q)>-1||(p.orgEn||'').toLowerCase().indexOf(q)>-1))
+      add(pick(p,'org'),T('সংস্থা','Organisation'),p.orgEn||p.org);
+    add(pick(p,'title'),pick(p,'location')+' • '+pick(p,'lastDate'),pick(p,'title'));
+    if(p.tag&&(p.tag.toLowerCase().indexOf(q)>-1||(p.tagEn||'').toLowerCase().indexOf(q)>-1))
+      add(pick(p,'tag'),T('বিভাগ','Category'),p.tagEn||p.tag);
+  });
+  return out;
+}
+var POPULAR=[['APSC','jobs.html?q=APSC'],['Assam Police','jobs.html?q=Assam+Police'],
+ ['Teacher','jobs.html?cat=teacher'],['ADRE','jobs.html?q=ADRE'],
+ ['Scholarship','jobs.html?filter=scholarship'],['10th Pass','jobs.html?qual=10th'],
+ ['Graduate','jobs.html?qual=graduate'],['Guwahati','jobs.html?dist=kamrup']];
+var CAT_TILES=[['👩‍🏫','teacher','শিক্ষক চাকৰি','Teacher Jobs','jobs.html?cat=teacher'],
+ ['👮','police','অসম আৰক্ষী','Assam Police','jobs.html?cat=police'],
+ ['🏥','health','স্বাস্থ্য বিভাগ','Health Jobs','jobs.html?cat=health'],
+ ['🏦','bank-railway','বেংক আৰু ৰেলৱে','Bank & Railway','jobs.html?cat=bank-railway'],
+ ['🏛️','apsc','APSC','APSC','jobs.html?cat=apsc'],
+ ['📝','adre','ADRE','ADRE','jobs.html?cat=adre'],
+ ['🎓','scholarship','বৃত্তি','Scholarship','jobs.html?filter=scholarship'],
+ ['📊','result','ফলাফল','Results','results.html'],
+ ['🪪','admit','প্ৰৱেশ পত্ৰ','Admit Card','admit-card.html']];
+function tileCount(key){
+  if(key==='scholarship')return chipCounts().scholarship;
+  if(key==='result')return chipCounts().result;
+  if(key==='admit')return chipCounts().admit;
+  return countFor('category',key);
+}
+function orgList(){
+  var map={},order=[];
+  openPosts().forEach(function(p){
+    if(!p.org)return;var k=p.orgEn||p.org;
+    if(!map[k]){map[k]={org:p.org,orgEn:p.orgEn||p.org,n:0};order.push(map[k]);}
+    map[k].n++;
+  });
+  return order.sort(function(a,b){return b.n-a.n;});
+}
+function statsData(){
+  var districts={};openPosts().forEach(function(p){if(p.district&&p.district!=='all')districts[p.district]=1;});
+  var cats={};posts.forEach(function(p){cats[p.category]=1;});
+  return{live:openPosts().length,categories:Object.keys(cats).length,
+    districts:Object.keys(districts).length,total:posts.length};
+}
+function recommended(limit){
+  limit=limit||6;
+  var prefs=alertPrefs(),saved=savedIds(),recent=recentSearches();
+  var savedCats={};posts.forEach(function(p){if(saved.indexOf(p.id)>-1)savedCats[p.category]=1;});
+  var personalised=!!(prefs.qual||prefs.district||saved.length||recent.length);
+  var scored=posts.filter(function(p){return isOpen(p)||p.trending;}).map(function(p){
+    var score=0;
+    if(matchesPrefs(p,prefs))score+=5;
+    if(savedCats[p.category])score+=3;
+    recent.forEach(function(r){
+      var hay=(p.title+' '+(p.titleEn||'')+' '+(p.orgEn||'')+' '+p.category).toLowerCase();
+      if(hay.indexOf(r.toLowerCase())>-1)score+=2;});
+    if(p.trending)score+=1;
+    var d=daysLeft(p);if(d!==null&&d>=0&&d<=7)score+=2;
+    return{p:p,score:score};
+  }).sort(function(a,b){return b.score-a.score
+    ||((daysLeft(a.p)===null?9999:daysLeft(a.p))-(daysLeft(b.p)===null?9999:daysLeft(b.p)));});
+  return{list:scored.slice(0,limit).map(function(x){return x.p;}),personalised:personalised};
+}
+function renderSearchFirst(){
+  var pre=prefix();
+  document.querySelectorAll('[data-sf="popular"]').forEach(function(el){
+    el.innerHTML='<span class="popular-label">'+esc(T('জনপ্ৰিয় সন্ধান:','Popular searches:'))+'</span>'
+      +POPULAR.map(function(x){return '<a class="pop-chip" href="'+pre+x[1]+'">'+esc(x[0])+'</a>';}).join('');
+  });
+  document.querySelectorAll('[data-sf="stats"]').forEach(function(el){
+    var st=statsData();
+    el.innerHTML='<div class="stat"><b>'+st.live+'</b><span>'+esc(T('live পোষ্ট','Live posts'))+'</span></div>'
+      +'<div class="stat"><b>'+st.categories+'</b><span>'+esc(T('বিভাগ','Categories'))+'</span></div>'
+      +'<div class="stat"><b>'+st.districts+'</b><span>'+esc(T('জিলা সামৰি','Districts covered'))+'</span></div>'
+      +'<div class="stat"><b>✓</b><span>'+esc(T('চৰকাৰী অধিসূচনাৰ পৰা যাচাই কৰা','Verified from official notification'))+'</span></div>';
+  });
+  document.querySelectorAll('[data-sf="cat-tiles"]').forEach(function(el){
+    el.innerHTML=CAT_TILES.map(function(t){
+      return '<a class="cat-tile" href="'+pre+t[4]+'"><span class="cat-icon" aria-hidden="true">'+t[0]
+        +'</span><b>'+esc(T(t[2],t[3]))+'</b><small>'+tileCount(t[1])+' '
+        +esc(T('live পোষ্ট','live posts'))+'</small></a>';}).join('');
+  });
+  document.querySelectorAll('[data-sf="qual-tiles"]').forEach(function(el){
+    el.innerHTML=QUALS.filter(function(d){return d[0]!=='any';}).map(function(d){
+      return '<a class="cat-tile small" href="'+pre+'jobs.html?qual='+d[0]+'"><b>'+esc(T(d[1],d[2]))
+        +'</b><small>'+countFor('qual',d[0])+' '+esc(T('live পোষ্ট','live posts'))+'</small></a>';}).join('');
+  });
+  document.querySelectorAll('[data-sf="district-tiles"]').forEach(function(el){
+    el.innerHTML=DISTRICTS.filter(function(d){return d[0]!=='all';}).map(function(d){
+      return '<a class="cat-tile small" href="'+pre+'jobs.html?dist='+d[0]+'"><b>📍 '+esc(T(d[1],d[2]))
+        +'</b><small>'+countFor('district',d[0])+' '+esc(T('live পোষ্ট','live posts'))+'</small></a>';}).join('');
+  });
+  document.querySelectorAll('[data-sf="org-strip"]').forEach(function(el){
+    var orgs=orgList();
+    el.innerHTML=orgs.length?orgs.map(function(o){
+      return '<a class="org-chip" href="'+pre+'jobs.html?q='+encodeURIComponent(o.orgEn)+'">🏢 <b>'
+        +esc(en()?o.orgEn:o.org)+'</b><small>'+o.n+' '+esc(T('live পোষ্ট','live posts'))+'</small></a>';}).join('')
+      :emptyMsg();
+  });
+  document.querySelectorAll('[data-sf="recommended"]').forEach(function(el){
+    var r=recommended(6);
+    el.innerHTML=r.list.length?r.list.map(card).join(''):emptyMsg();
+    var note=document.getElementById('rec-note');
+    if(note)note.textContent=r.personalised
+      ?T('আপোনাৰ সংৰক্ষিত চাকৰি, শেহতীয়া সন্ধান আৰু alert পছন্দ অনুসৰি।',
+         'Based on your saved jobs, recent searches and alert preferences.')
+      :T('শীঘ্ৰে শেষ হ’বলগীয়া আৰু জনপ্ৰিয় চাকৰি প্ৰথমে।',
+         'Expiring soon and popular jobs first.');
+  });
+  var prefs=alertPrefs();
+  var aq=document.getElementById('alert-qual'),ad=document.getElementById('alert-dist');
+  if(aq&&prefs.qual)aq.value=prefs.qual;
+  if(ad&&prefs.district)ad.value=prefs.district;
+  var msg=document.getElementById('alert-msg');
+  if(msg&&(prefs.qual||prefs.district))msg.textContent=T(
+    '✓ আপোনাৰ পছন্দ সংৰক্ষিত আছে। মিল থকা পোষ্ট 🔔 আৰু “আপোনাৰ বাবে”ত প্ৰথমে দেখিব।',
+    '✓ Your preference is saved. Matching posts appear first in 🔔 and “For you”.');
+  refreshSavedUI();
+}
+function attachSuggest(input,onPick){
+  if(!input||input.__sfSuggest)return;input.__sfSuggest=true;
+  var box=document.createElement('div');
+  box.className='suggest-box';box.hidden=true;box.setAttribute('role','listbox');
+  input.parentNode.classList.add('suggest-wrap');
+  input.parentNode.appendChild(box);
+  function hide(){box.hidden=true;}
+  function show(){
+    var q=input.value.trim(),items=[];
+    if(q.length<2){
+      var rec=recentSearches();
+      if(!rec.length){hide();return;}
+      box.innerHTML='<p class="suggest-head">'+esc(T('শেহতীয়া সন্ধান','Recent searches'))+'</p>'
+        +rec.map(function(r){return '<button type="button" class="suggest-item" data-q="'+esc(r)
+          +'">🕘 <span>'+esc(r)+'</span></button>';}).join('');
+    }else{
+      items=suggestions(q);
+      if(!items.length){hide();return;}
+      box.innerHTML=items.map(function(it){
+        return '<button type="button" class="suggest-item" data-q="'+esc(it.q)+'">🔍 <span>'
+          +esc(it.label)+'</span><small>'+esc(it.sub)+'</small></button>';}).join('');
+    }
+    box.hidden=false;
+    box.querySelectorAll('.suggest-item').forEach(function(b){
+      b.addEventListener('mousedown',function(e){
+        e.preventDefault();hide();onPick(b.getAttribute('data-q'));});
+    });
+  }
+  input.addEventListener('input',show);
+  input.addEventListener('focus',show);
+  input.addEventListener('blur',function(){setTimeout(hide,150);});
+  input.addEventListener('keydown',function(e){if(e.key==='Escape')hide();});
+}
+function initSearchFirst(){
+  var form=document.getElementById('hero-search-form');
+  if(form){
+    var q=document.getElementById('home-q');
+    attachSuggest(q,function(v){q.value=v;form.requestSubmit?form.requestSubmit():form.submit();});
+    form.addEventListener('submit',function(e){
+      e.preventDefault();
+      var dist=document.getElementById('home-dist'),qual=document.getElementById('home-qual');
+      var params=new URLSearchParams();
+      if(q.value.trim()){params.set('q',q.value.trim());saveRecent(q.value);}
+      if(dist&&dist.value)params.set('dist',dist.value);
+      if(qual&&qual.value)params.set('qual',qual.value);
+      location.href=prefix()+'jobs.html'+(params.toString()?'?'+params.toString():'');
+    });
+  }
+  var jq=document.getElementById('job-search');
+  if(jq){
+    attachSuggest(jq,function(v){
+      jq.value=v;saveRecent(v);jobsShown=9;renderJobs();renderSearchFirst();});
+    jq.addEventListener('change',function(){if(jq.value.trim())saveRecent(jq.value);});
+  }
+  var alertForm=document.getElementById('alert-form');
+  if(alertForm)alertForm.addEventListener('submit',function(e){
+    e.preventDefault();
+    var prefs={qual:document.getElementById('alert-qual').value,
+      district:document.getElementById('alert-dist').value};
+    saveAlertPrefs(prefs);
+    renderSearchFirst();
+    var msg=document.getElementById('alert-msg');
+    if(msg)msg.textContent=T('✓ সংৰক্ষিত হ’ল! মিল থকা নতুন পোষ্ট এই device তে 🔔 আৰু “আপোনাৰ বাবে”ত প্ৰথমে দেখিব।',
+      '✓ Saved! Matching new posts will appear first on this device in 🔔 and “For you”.');
+  });
+  var clear=document.getElementById('clear-filters');
+  if(clear)clear.addEventListener('click',function(){
+    state.chip='all';state.district='';state.qual='';state.category='';state.q='';jobsShown=9;
+    ['job-search','f-cat','f-qual','f-dist','f-type'].forEach(function(id){
+      var el=document.getElementById(id);if(el)el.value='';});
+    syncFilterUI();renderJobs();
+  });
+  renderSearchFirst();
+}
+
 /* ---------- init ---------- */
 document.addEventListener('DOMContentLoaded',function(){
   var btn=document.querySelector('.menu-btn'),nav=document.querySelector('nav.main');
@@ -445,21 +682,24 @@ document.addEventListener('DOMContentLoaded',function(){
   document.addEventListener('click',function(e){
     var b=e.target.closest('[data-save]');if(!b)return;
     toggleSave(b.getAttribute('data-save'));
-    refreshSavedUI();renderSaved();
+    refreshSavedUI();renderSaved();renderSearchFirst();
   });
-  initTheme();initBell();heroDate();initPostPage();
+  initTheme();initBell();heroDate();initPostPage();initSearchFirst();
   renderStatic();renderHome();initJobs();renderSaved();syncFilterUI();refreshSavedUI();
   document.addEventListener('sakori-lang-change',function(){
     heroDate();initTheme();
     var f=document.querySelector('.float-share');if(f)f.remove();
     var pd=document.querySelector('.post-deadline');if(pd)pd.remove();
     var rel=document.querySelector('.related-sec');if(rel)rel.remove();
-    initPostPage();renderStatic();renderHome();renderJobs();renderSaved();
+    initPostPage();renderStatic();renderHome();renderJobs();renderSaved();renderSearchFirst();
     syncFilterUI();refreshSavedUI();
   });
 });
 
 /* exposed for tests */
 window.SAKORI_TEST={parseLast:parseLast,daysLeft:daysLeft,deadline:deadline,
-  applyFilters:applyFilters,state:state,chipCounts:chipCounts,countFor:countFor,card:card};
+  applyFilters:applyFilters,state:state,chipCounts:chipCounts,countFor:countFor,card:card,
+  suggestions:suggestions,recommended:recommended,orgList:orgList,statsData:statsData,
+  matchesPrefs:matchesPrefs,saveRecent:saveRecent,recentSearches:recentSearches,
+  saveAlertPrefs:saveAlertPrefs,alertPrefs:alertPrefs,tileCount:tileCount,qualLabel:qualLabel};
 })();
