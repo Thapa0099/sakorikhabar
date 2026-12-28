@@ -637,3 +637,153 @@ html[data-theme="dark"] .cat-tile:hover{box-shadow:0 12px 26px rgba(0,0,0,.5)}
 html[data-theme="dark"] .card .job-meta .meta-last dd{color:#fb923c}
 html[data-theme="dark"] .card-cta{background:linear-gradient(135deg,#ea580c,#c2410c)}
 html[data-theme="dark"] .load-more{background:linear-gradient(135deg,#ea580c,#c2410c)}
+
+/* ===== Theme v5: light mode pura light, dark mode pura dark =====
+   v3/v4 me header/hero/footer dono mode me navy the, isliye light
+   select karne par bhi page dark lagta tha. Ab light mode me header
+   safed, hero halka saffron/green tint, footer halka — text gehra
+   navy. Dark mode (html[data-theme="dark"]) pehle jaisa gehra navy
+   pura page; jahan light override dark ko chhu sakta tha, wahan
+   dark rang neeche dobara set kiya hai. */
+header.site{background:linear-gradient(90deg,#ffffff,#fff7ed 60%,#f0fdf4);
+ color:var(--navy);border-bottom:1px solid #e2e8f0;
+ box-shadow:0 2px 14px rgba(10,31,68,.10)}
+.logo{color:var(--navy)}
+.logo .lg1,.foot-name .lg1{color:#c2410c}
+.logo .lg2,.foot-name .lg2{color:#15803d}
+.logo small{color:#475569;opacity:1}
+.logo-img{filter:drop-shadow(0 2px 5px rgba(10,31,68,.22))}
+nav.main a{color:var(--navy)}
+nav.main a:hover{background:#ffedd5;color:#9a3412}
+.menu-btn{background:var(--navy);color:#fff}
+.icon-btn{background:#f1f5f9;color:var(--navy);border-color:#cbd5e1}
+.icon-btn:hover{background:#ffedd5}
+.lang-toggle{background:#f1f5f9;border-color:#cbd5e1}
+.lang-toggle button{color:var(--navy)}
+.lang-toggle button.active{background:var(--navy);color:#fff}
+.hero{background:
+ radial-gradient(820px 400px at 88% -12%,rgba(249,115,22,.20),transparent 60%),
+ radial-gradient(700px 380px at 4% 112%,rgba(21,128,61,.18),transparent 60%),
+ linear-gradient(120deg,#fff7ed,#ffffff 52%,#f0fdf4);color:var(--navy)}
+.hero h1{color:var(--navy);text-shadow:none}
+.hero-date{color:#9a3412;opacity:1}
+.hero-sub,.hero p{color:#334155}
+.hero .badge{background:#ffedd5;color:#9a3412;border-color:#fdba74}
+.hero a{color:var(--navy2)}
+.hero .btn{color:#fff}
+.hero .btn.alt{background:#fff;color:var(--navy);border:2px solid var(--navy);
+ box-shadow:none}
+.hero .btn.alt:hover{background:var(--navy);color:#fff}
+.hero-search{background:#fff;border:1px solid #e2e8f0;
+ box-shadow:0 18px 44px rgba(10,31,68,.14)}
+.popular-label{color:var(--navy);opacity:1}
+.hero .pop-chip{background:#fff;color:var(--navy);border-color:#cbd5e1}
+.hero .pop-chip:hover{background:var(--navy);color:#fff}
+.stat{background:rgba(255,255,255,.78);border-color:#e2e8f0;backdrop-filter:none}
+.stat b{color:#c2410c}
+.stat span{color:#475569;opacity:1}
+.alert-box,.newsletter,.cta{background:linear-gradient(135deg,#fff7ed,#f0fdf4);
+ color:var(--navy);border:1px solid #fed7aa}
+.alert-box a,.newsletter a,.cta a{color:var(--navy2)}
+.alert-box .btn,.newsletter .btn,.cta .btn{color:#fff}
+.alert-form select{border:1.5px solid #cbd5e1;background:#fff;color:var(--navy)}
+.region-chip.india{background:linear-gradient(135deg,#fff7ed,#ffedd5);
+ color:#9a3412;border-color:var(--saffron)}
+.region-chip.india .n{background:#fff;color:#9a3412}
+.tag.region-india{background:#ffedd5;color:#9a3412;border-color:#fdba74}
+footer.site{background:linear-gradient(180deg,#f8fafc,#eef2f7);color:#334155;
+ border-top:1px solid #e2e8f0}
+footer.site h3{color:var(--navy)}
+footer.site a{color:var(--navy2)}
+footer.site a:hover{color:#c2410c}
+.foot-bottom{border-top-color:#cbd5e1}
+/* Saffron/green buttons: safed text ke liye gehra sire (4.5+) */
+.btn{background:linear-gradient(135deg,#c2410c,#9a3412)}
+.sf-search>button,.hero-search button{background:linear-gradient(135deg,#c2410c,#9a3412)}
+.sf-search>button:hover{background:linear-gradient(135deg,#ea580c,#c2410c)}
+.card-cta.guide-cta{background:linear-gradient(135deg,#15803d,#166534)}
+.btn.alt{border:2px solid var(--navy)}
+@media(max-width:819px){
+ nav.main{background:linear-gradient(180deg,#ffffff,#fff7ed)}
+ nav.main a{border-bottom-color:#e2e8f2}
+ .nav-close{background:#f1f5f9;color:var(--navy);border-color:#cbd5e1}
+ .nav-close:hover{background:#ffedd5}
+ .nav-backdrop{background:rgba(10,31,68,.45)}
+}
+/* Dark mode: light overrides ke baad bhi pura gehra navy page */
+html[data-theme="dark"] header.site{color:#fff;border-bottom-color:transparent}
+html[data-theme="dark"] .logo{color:#fff}
+html[data-theme="dark"] .logo .lg1,html[data-theme="dark"] .foot-name .lg1{color:#fdba74}
+html[data-theme="dark"] .logo .lg2,html[data-theme="dark"] .foot-name .lg2{color:#86efac}
+html[data-theme="dark"] .logo small{color:#bfdbfe}
+html[data-theme="dark"] nav.main a{color:#fff}
+html[data-theme="dark"] nav.main a:hover{background:rgba(255,255,255,.18);color:#fff}
+html[data-theme="dark"] .icon-btn{background:rgba(255,255,255,.14);color:#fff;
+ border-color:rgba(255,255,255,.35)}
+html[data-theme="dark"] .icon-btn:hover{background:rgba(255,255,255,.26)}
+html[data-theme="dark"] .lang-toggle{background:rgba(255,255,255,.16);
+ border-color:rgba(255,255,255,.45)}
+html[data-theme="dark"] .lang-toggle button{color:#fff}
+html[data-theme="dark"] .lang-toggle button.active{background:var(--saffron);color:#1c0d00}
+html[data-theme="dark"] .hero{color:#fff}
+html[data-theme="dark"] .hero h1{color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.25)}
+html[data-theme="dark"] .hero-date{color:#ffedd5}
+html[data-theme="dark"] .hero-sub,html[data-theme="dark"] .hero p{color:#e9eefb}
+html[data-theme="dark"] .hero a{color:#fff}
+html[data-theme="dark"] .hero .btn.alt{background:var(--surface2);color:#ffedd5;
+ border-color:var(--saffron)}
+html[data-theme="dark"] .hero .btn.alt:hover{background:rgba(249,115,22,.3);color:#fff}
+html[data-theme="dark"] .popular-label{color:#fff}
+html[data-theme="dark"] .hero .pop-chip{background:rgba(255,255,255,.14);color:#fff;
+ border-color:rgba(255,255,255,.45)}
+html[data-theme="dark"] .hero .pop-chip:hover{background:rgba(249,115,22,.3);color:#ffedd5}
+html[data-theme="dark"] .stat{background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.28)}
+html[data-theme="dark"] .stat b{color:#fdba74}
+html[data-theme="dark"] .stat span{color:#c2cdea}
+html[data-theme="dark"] .alert-box,html[data-theme="dark"] .newsletter,
+html[data-theme="dark"] .cta{color:#fff}
+html[data-theme="dark"] .alert-box a,html[data-theme="dark"] .newsletter a,
+html[data-theme="dark"] .cta a{color:#fff}
+html[data-theme="dark"] .alert-form select{background:var(--surface2);
+ color:var(--text);border-color:var(--border)}
+html[data-theme="dark"] .region-chip.india{background:linear-gradient(135deg,#0a1f44,#12306b);
+ color:#ffedd5}
+html[data-theme="dark"] .region-chip.india .n{background:rgba(255,255,255,.16);color:#fff}
+html[data-theme="dark"] footer.site{color:#dbe7df;border-top-color:transparent}
+html[data-theme="dark"] footer.site h3{color:#fff}
+html[data-theme="dark"] footer.site a{color:#fff}
+html[data-theme="dark"] footer.site a:hover{color:#fdba74}
+html[data-theme="dark"] .foot-bottom{border-top-color:rgba(255,255,255,.18)}
+@media(max-width:819px){
+ html[data-theme="dark"] nav.main a{border-bottom-color:rgba(255,255,255,.14)}
+ html[data-theme="dark"] .nav-close{background:rgba(255,255,255,.16);color:#fff;
+  border-color:rgba(255,255,255,.45)}
+ html[data-theme="dark"] .nav-close:hover{background:rgba(255,255,255,.3)}
+}
+
+/* Theme v6: footer social logo icons */
+.social-links{display:flex;flex-wrap:wrap;align-items:center;gap:9px 16px}
+.social-label{font-weight:700}
+.social-links a.soc{display:inline-flex;align-items:center;gap:7px;text-decoration:none;
+ font-weight:700;line-height:1.2;transition:transform .18s ease,color .18s ease}
+.social-links a.soc:hover{transform:translateY(-2px);text-decoration:none}
+.social-links a.soc:focus-visible{outline:3px solid var(--saffron,#f97316);outline-offset:3px;border-radius:999px}
+.soc-ico{width:27px;height:27px;flex:0 0 27px;border-radius:50%;display:inline-flex;
+ align-items:center;justify-content:center;color:#fff;
+ box-shadow:0 2px 7px rgba(10,31,68,.28);transition:box-shadow .18s ease,transform .18s ease}
+.soc-ico svg{width:16px;height:16px;fill:#fff;display:block}
+.soc-fb .soc-ico{background:linear-gradient(145deg,#2b7fff,#0f5fd0)}
+.soc-fb .soc-ico svg{width:17px;height:17px;transform:translate(1px,1.5px)}
+.soc-tg .soc-ico{background:linear-gradient(145deg,#37aee2,#1e96c8)}
+.soc-tg .soc-ico svg{width:15px;height:15px;transform:translateX(-1px)}
+.soc-wa .soc-ico{background:linear-gradient(145deg,#2ee06f,#128c4a)}
+.soc-wa .soc-ico svg{width:17px;height:17px}
+.soc-rss .soc-ico{background:linear-gradient(145deg,#ffa62b,#e86a00)}
+.soc-rss .soc-ico svg{width:15px;height:15px;transform:translate(-.5px,.5px)}
+.social-links a.soc:hover .soc-ico{box-shadow:0 5px 13px rgba(10,31,68,.38);transform:scale(1.07)}
+html[data-theme="dark"] .soc-ico{box-shadow:0 2px 8px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.22)}
+html[data-theme="dark"] .social-links a.soc:hover .soc-ico{box-shadow:0 5px 14px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.35)}
+@media(prefers-reduced-motion:reduce){
+ .social-links a.soc,.soc-ico{transition:none}
+ .social-links a.soc:hover{transform:none}
+}

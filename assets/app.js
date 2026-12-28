@@ -436,6 +436,8 @@ function initTheme(){
       btn.textContent=dark?'☀️':'🌙';
       btn.setAttribute('aria-label',dark?T('Light mode','Light mode'):T('Dark mode','Dark mode'));
       btn.setAttribute('aria-pressed',dark);
+      var meta=document.querySelector('meta[name="theme-color"]');
+      if(meta)meta.setAttribute('content',dark?'#02081a':'#ffffff');
     }
     btn.addEventListener('click',function(){
       var dark=document.documentElement.getAttribute('data-theme')==='dark';
