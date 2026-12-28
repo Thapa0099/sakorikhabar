@@ -1,6 +1,11 @@
 #!/usr/bin/env python3
 """SakoriKhabar featured-image generator (1200x630 OG banners).
 
+AI-photo mode (preferred):
+  python3 tools/make_post_images.py --ai PHOTO --slug my-post-slug \
+      --title "Job Title 2026" --big "131 POSTS" --last "31 Dec 2026"
+  -> assets/images/my-post-slug.jpg (AI photo + gradient strip overlay)
+
 Designed banners with PIL so every word/date is exact.
 Brand: gamusa red/white + deep green/teal.
 Usage: python3 tools/make_post_images.py  (run from site root)
@@ -217,6 +222,46 @@ def make(p):
     img.save(path, "JPEG", quality=86, optimize=True, progressive=True)
     print(path, os.path.getsize(path) // 1024, "KB")
 
+def make_ai(photo, slug, title, big, last):
+    """AI photo + bottom gradient strip: title, posts/amount, last date, brand."""
+    im = Image.open(photo).convert("RGB")
+    scale = max(W / im.width, H / im.height)
+    im = im.resize((round(im.width * scale), round(im.height * scale)), Image.LANCZOS)
+    x, y = (im.width - W) // 2, (im.height - H) // 2
+    im = im.crop((x, y, x + W, y + H))
+    strip_h = 215
+    grad = Image.new("L", (1, strip_h))
+    for i in range(strip_h):
+        grad.putpixel((0, i), int(235 * (i / strip_h) ** 1.4))
+    im.paste(Image.new("RGB", (W, strip_h), (4, 38, 28)), (0, H - strip_h),
+             grad.resize((W, strip_h)))
+    d = ImageDraw.Draw(im)
+    d.rectangle([0, H - 10, W, H], fill=(220, 38, 38))
+    tf = font(EN_B, 47)
+    while d.textlength(title, font=tf) > W - 60 and tf.size > 30:
+        tf = font(EN_B, tf.size - 2)
+    d.text((34, H - 178), title, font=tf, fill=WHITE)
+    bf = font(EN_B, 54)
+    d.text((34, H - 112), big, font=bf, fill=(255, 196, 0))
+    d.text((34 + d.textlength(big, font=bf) + 36, H - 100),
+           f"Last Date: {last}", font=font(EN_B, 38), fill=WHITE)
+    sf = font(EN_B, 30)
+    d.text((W - 34 - d.textlength("SakoriKhabar.in", font=sf), 26),
+           "SakoriKhabar.in", font=sf, fill=WHITE,
+           stroke_width=2, stroke_fill=(4, 38, 28))
+    path = os.path.join(OUT, slug + ".jpg")
+    im.save(path, "JPEG", quality=86, optimize=True)
+    print(path, os.path.getsize(path) // 1024, "KB")
+
 if __name__ == "__main__":
-    for p in POSTS:
-        make(p)
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--ai", help="AI photo path")
+    ap.add_argument("--slug"); ap.add_argument("--title")
+    ap.add_argument("--big"); ap.add_argument("--last")
+    a = ap.parse_args()
+    if a.ai:
+        make_ai(a.ai, a.slug, a.title, a.big, a.last)
+    else:
+        for p in POSTS:
+            make(p)
