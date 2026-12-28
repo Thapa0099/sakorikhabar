@@ -22,7 +22,7 @@
 ## Rules
 - Fake vacancy, guess ki hui date/salary kabhi nahi
 - Private job ho to "Private" badge saaf lagao, govt se alag rakho
-- Har post par: Verified by Vicky, published + updated date, official link, breadcrumbs, featured image
+- Har post par: Verified by SakoriKhabar, published + updated date, official link, breadcrumbs, featured image
 - Ek notification = ek URL. Duplicate slug (-2, -3) mat banao
 
 ## English / Assamese toggle (28 Dec 2026 se)
