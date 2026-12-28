@@ -4,6 +4,7 @@
 AI-photo mode (preferred):
   python3 tools/make_post_images.py --ai PHOTO --slug my-post-slug \
       --title "Job Title 2026" --big "131 POSTS" --last "31 Dec 2026"
+  Guide mode: --big "GUIDE" --sub "Verified • SakoriKhabar"
   -> assets/images/my-post-slug.jpg (AI photo + gradient strip overlay)
 
 Designed banners with PIL so every word/date is exact.
@@ -222,7 +223,7 @@ def make(p):
     img.save(path, "JPEG", quality=86, optimize=True, progressive=True)
     print(path, os.path.getsize(path) // 1024, "KB")
 
-def make_ai(photo, slug, title, big, last):
+def make_ai(photo, slug, title, big, last, sub=None):
     """AI photo + bottom gradient strip: title, posts/amount, last date, brand."""
     im = Image.open(photo).convert("RGB")
     scale = max(W / im.width, H / im.height)
@@ -243,8 +244,10 @@ def make_ai(photo, slug, title, big, last):
     d.text((34, H - 178), title, font=tf, fill=WHITE)
     bf = font(EN_B, 54)
     d.text((34, H - 112), big, font=bf, fill=(255, 196, 0))
-    d.text((34 + d.textlength(big, font=bf) + 36, H - 100),
-           f"Last Date: {last}", font=font(EN_B, 38), fill=WHITE)
+    sub_text = sub if sub is not None else (f"Last Date: {last}" if last else "")
+    if sub_text:
+        d.text((34 + d.textlength(big, font=bf) + 36, H - 100),
+               sub_text, font=font(EN_B, 38), fill=WHITE)
     sf = font(EN_B, 30)
     d.text((W - 34 - d.textlength("SakoriKhabar.in", font=sf), 26),
            "SakoriKhabar.in", font=sf, fill=WHITE,
@@ -258,10 +261,10 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--ai", help="AI photo path")
     ap.add_argument("--slug"); ap.add_argument("--title")
-    ap.add_argument("--big"); ap.add_argument("--last")
+    ap.add_argument("--big"); ap.add_argument("--last"); ap.add_argument("--sub")
     a = ap.parse_args()
     if a.ai:
-        make_ai(a.ai, a.slug, a.title, a.big, a.last)
+        make_ai(a.ai, a.slug, a.title, a.big, a.last, a.sub)
     else:
         for p in POSTS:
             make(p)
