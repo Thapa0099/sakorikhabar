@@ -30,3 +30,8 @@
 - Purane pages `assets/i18n.js` dictionary se translate hote hain. Naya Assamese text jodo to uska English `assets/i18n.js` DICT me bhi jodo.
 - Naye job/scheme posts me main content do blocks me rakho: `<div data-lang="as">...</div>` aur `<div data-lang="en" hidden>...</div>` (jobs/ ke existing posts dekho).
 - `assets/posts.js` entry me titleEn, summaryEn, locationEn, vacanciesEn, lastDateEn, tagEn zaroor do.
+
+## Assam / All India region (28 Dec 2026 se)
+- `assets/posts.js` ki har entry me `"region": "assam"` ya `"region": "all-india"` zaroor do. Assam job = assam; SSC/Railway/Bank/Defence/UPSC jaise central job = all-india.
+- All India post ki category inme se rakho: `ssc`, `railway`, `bank`, `defence`, `upsc` (tiles/filter counts apne aap live posts se bante hain).
+- Homepage par Assam Jobs aur All India Jobs alag sections hain; card par region tag apne aap aata hai.
