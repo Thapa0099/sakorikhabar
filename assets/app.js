@@ -370,12 +370,26 @@ function initBell(){
               +(matchesPrefs(p,prefs)?'⭐ ':'')+esc(pick(p,'title'))+'</span><b class="'+dl.cls+'">'+esc(dl.label)+'</b></a>';}).join('')
           :'<p>'+esc(T('অহা ৭ দিনত কোনো শেষ তাৰিখ নাই।','No deadlines in the next 7 days.'))+'</p>');
       btn.parentNode.appendChild(panel);
+      if(window.innerWidth<820){
+        panel.style.top=(btn.getBoundingClientRect().bottom+8)+'px';
+      }
       btn.setAttribute('aria-expanded','true');
     });
   });
   document.addEventListener('click',function(e){
     var panel=document.getElementById('bell-panel');
-    if(panel&&!e.target.closest('#bell-panel'))panel.remove();
+    if(panel&&!e.target.closest('#bell-panel')){
+      panel.remove();
+      document.querySelectorAll('.bell-btn').forEach(function(b){
+        b.setAttribute('aria-expanded','false');});
+    }
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key!=='Escape')return;
+    var panel=document.getElementById('bell-panel');
+    if(panel){panel.remove();
+      document.querySelectorAll('.bell-btn').forEach(function(b){
+        b.setAttribute('aria-expanded','false');});}
   });
   var n=posts.filter(function(p){var d=daysLeft(p);return d!==null&&d>=0&&d<=7;}).length;
   document.querySelectorAll('.bell-count').forEach(function(el){
@@ -666,8 +680,32 @@ function initSearchFirst(){
 /* ---------- init ---------- */
 document.addEventListener('DOMContentLoaded',function(){
   var btn=document.querySelector('.menu-btn'),nav=document.querySelector('nav.main');
-  if(btn&&nav){btn.addEventListener('click',function(){
-    var o=nav.classList.toggle('open');btn.setAttribute('aria-expanded',o);});}
+  if(btn&&nav){
+    var backdrop=document.createElement('div');
+    backdrop.className='nav-backdrop';backdrop.setAttribute('aria-hidden','true');
+    (document.querySelector('header.site')||document.body).appendChild(backdrop);
+    var closeBtn=document.createElement('button');
+    closeBtn.type='button';closeBtn.className='nav-close';closeBtn.textContent='✕';
+    closeBtn.setAttribute('aria-label',T('মেনু বন্ধ কৰক','Close menu'));
+    nav.insertBefore(closeBtn,nav.firstChild);
+    function setNav(open){
+      nav.classList.toggle('open',open);
+      backdrop.classList.toggle('show',open);
+      document.body.classList.toggle('nav-open',open);
+      btn.setAttribute('aria-expanded',open);
+      closeBtn.setAttribute('aria-label',T('মেনু বন্ধ কৰক','Close menu'));
+    }
+    btn.addEventListener('click',function(){
+      setNav(!nav.classList.contains('open'));});
+    backdrop.addEventListener('click',function(){setNav(false);});
+    closeBtn.addEventListener('click',function(){setNav(false);});
+    nav.querySelectorAll('a').forEach(function(a){
+      a.addEventListener('click',function(){setNav(false);});});
+    document.addEventListener('keydown',function(e){
+      if(e.key==='Escape'&&nav.classList.contains('open'))setNav(false);});
+    window.addEventListener('resize',function(){
+      if(window.innerWidth>=820&&nav.classList.contains('open'))setNav(false);});
+  }
   var y=document.getElementById('year');if(y)y.textContent=new Date().getFullYear();
   homeGrid=document.querySelector('[data-render="home"]');
   homeMore=document.getElementById('home-more');
