@@ -20,7 +20,7 @@ window.SAKORI_POSTS=[
     "trending": true,
     "summary": "HS 50% + D.El.Ed/B.El.Ed + TET। অফলাইন আবেদন, শেষ তাৰিখ 31 Dec 2026, 5:00 PM।",
     "summaryEn": "HS 50% + D.El.Ed/B.El.Ed + TET. Offline application, last date 31 Dec 2026, 5:00 PM.",
-    "image": "assets/og-teacher.svg"
+    "image": "assets/images/kaac-assistant-teacher-lp-recruitment-2026.jpg"
   },
   {
     "id": "ishan-uday-2026-27",
@@ -43,7 +43,7 @@ window.SAKORI_POSTS=[
     "trending": true,
     "summary": "UGC বৃত্তি: মাহে ₹8,000 × 10 মাহ। NSP ত আবেদন, শেষ তাৰিখ 31 Dec 2026।",
     "summaryEn": "UGC scholarship: ₹8,000/month × 10 months. Apply on NSP by 31 Dec 2026.",
-    "image": "assets/og-schemes.svg"
+    "image": "assets/images/ishan-uday-scholarship-2026-27.jpg"
   },
   {
     "id": "guwahati-planetarium-2026",
@@ -66,7 +66,7 @@ window.SAKORI_POSTS=[
     "trending": true,
     "summary": "Project Scientist, Demonstrator, Assistant। শেষ তাৰিখ 29 Dec 2026, 4:00 PM — মাত্ৰ এদিন বাকী!",
     "summaryEn": "Project Scientist, Demonstrator, Assistant. Last date 29 Dec 2026, 4:00 PM — only one day left!",
-    "image": "assets/og-image.svg"
+    "image": "assets/images/guwahati-planetarium-recruitment-2026.jpg"
   },
   {
     "id": "dc-golaghat-2026",
@@ -89,7 +89,7 @@ window.SAKORI_POSTS=[
     "trending": true,
     "summary": "8th pass পৰা PG লৈকে চুক্তিভিত্তিক পদ, দৰমহা ₹7,944–₹33,100। শেষ তাৰিখ 6 Jan 2027।",
     "summaryEn": "Contractual posts from 8th pass to PG, pay ₹7,944–₹33,100. Last date 6 Jan 2027.",
-    "image": "assets/og-health.svg"
+    "image": "assets/images/dc-golaghat-recruitment-2026-mission-vatsalya.jpg"
   },
   {
     "id": "dc-kokrajhar-2026",
@@ -112,7 +112,7 @@ window.SAKORI_POSTS=[
     "trending": false,
     "summary": "Accountant, DEO, Nurse, Ayahসহ 25 চুক্তিভিত্তিক পদ। শেষ তাৰিখ 7 Jan 2027।",
     "summaryEn": "25 contractual posts including Accountant, DEO, Nurse, Ayah. Last date 7 Jan 2027.",
-    "image": "assets/og-health.svg"
+    "image": "assets/images/dc-kokrajhar-recruitment-2026-mission-vatsalya.jpg"
   },
   {
     "id": "apsc-guide",
