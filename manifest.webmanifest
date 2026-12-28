@@ -1,0 +1,16 @@
+{
+  "name": "SakoriKhabar",
+  "short_name": "SakoriKhabar",
+  "lang": "as",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fffaf0",
+  "theme_color": "#075e4a",
+  "icons": [
+    {
+      "src": "assets/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

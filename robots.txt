@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /templates/
+Disallow: /tools/
+
+Sitemap: https://sakorikhabar.in/sitemap.xml
+Sitemap: https://sakorikhabar.in/news-sitemap.xml
