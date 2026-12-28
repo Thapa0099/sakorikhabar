@@ -212,7 +212,7 @@ def make(p):
     d.text((x, H - 92), "SakoriKhabar.in", font=ff, fill=GOLD)
     vf = font(EN_R, 25)
     d.text((x + d.textlength("SakoriKhabar.in", font=ff) + 18, H - 88),
-           "•  Verified by Vicky", font=vf, fill=(210, 235, 225))
+           "•  Verified by SakoriKhabar", font=vf, fill=(210, 235, 225))
     path = os.path.join(OUT, p["slug"] + ".jpg")
     img.save(path, "JPEG", quality=86, optimize=True, progressive=True)
     print(path, os.path.getsize(path) // 1024, "KB")
