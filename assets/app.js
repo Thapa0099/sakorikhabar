@@ -92,7 +92,7 @@ function card(p){
     +'</dd></div><div><dt>'+T('শেষ তাৰিখ','Last Date')+'</dt><dd>'+esc(pick(p,'lastDate'))+'</dd></div></dl>'
     +'<p class="card-foot"><a class="details-link" href="'+pre+esc(p.url)+'">'
     +T('সম্পূৰ্ণ তথ্য চাওক','View full details')+' →</a>'
-    +'<span class="meta">Verified by Vicky</span></p></article>';
+    +'<span class="meta">Verified by SakoriKhabar</span></p></article>';
 }
 function emptyMsg(){return '<div class="note">'+T(
   'এই filter ত এতিয়া কোনো পোষ্ট নাই। আন filter চেষ্টা কৰক।',
