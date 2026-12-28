@@ -369,9 +369,13 @@ function initBell(){
             return '<a class="bell-item" href="'+prefix()+esc(p.url)+'"><span>'
               +(matchesPrefs(p,prefs)?'⭐ ':'')+esc(pick(p,'title'))+'</span><b class="'+dl.cls+'">'+esc(dl.label)+'</b></a>';}).join('')
           :'<p>'+esc(T('অহা ৭ দিনত কোনো শেষ তাৰিখ নাই।','No deadlines in the next 7 days.'))+'</p>');
-      btn.parentNode.appendChild(panel);
       if(window.innerWidth<820){
+        /* Append to body so the fixed panel escapes the sticky header's
+           stacking context and its z-index truly sits above everything. */
+        document.body.appendChild(panel);
         panel.style.top=(btn.getBoundingClientRect().bottom+8)+'px';
+      }else{
+        btn.parentNode.appendChild(panel);
       }
       btn.setAttribute('aria-expanded','true');
     });
@@ -683,7 +687,11 @@ document.addEventListener('DOMContentLoaded',function(){
   if(btn&&nav){
     var backdrop=document.createElement('div');
     backdrop.className='nav-backdrop';backdrop.setAttribute('aria-hidden','true');
-    (document.querySelector('header.site')||document.body).appendChild(backdrop);
+    /* Backdrop goes on body, not inside the sticky header, so it covers
+       the whole viewport (incl. bottom nav) and taps outside the drawer
+       reliably reach it. Drawer stays above it via body.nav-open header
+       z-index in style.css. */
+    document.body.appendChild(backdrop);
     var closeBtn=document.createElement('button');
     closeBtn.type='button';closeBtn.className='nav-close';closeBtn.textContent='✕';
     closeBtn.setAttribute('aria-label',T('মেনু বন্ধ কৰক','Close menu'));
@@ -698,6 +706,7 @@ document.addEventListener('DOMContentLoaded',function(){
     btn.addEventListener('click',function(){
       setNav(!nav.classList.contains('open'));});
     backdrop.addEventListener('click',function(){setNav(false);});
+    backdrop.addEventListener('touchstart',function(){setNav(false);},{passive:true});
     closeBtn.addEventListener('click',function(){setNav(false);});
     nav.querySelectorAll('a').forEach(function(a){
       a.addEventListener('click',function(){setNav(false);});});

@@ -327,14 +327,16 @@ footer.site{background:linear-gradient(180deg,#04382a,#02241a)}
  /* Bell button sits on the left on phones, so a right-aligned panel
     overflowed off-screen. Pin the panel inside the viewport instead;
     app.js sets its top just below the bell button. */
- .bell-panel{position:fixed;left:12px;right:12px;width:auto;top:120px;z-index:130;
+ .bell-panel{position:fixed;left:12px;right:12px;width:auto;top:120px;z-index:130; /* topmost: above drawer 110, backdrop 105, bottom-nav 100 */
   max-height:calc(100dvh - 160px)}
 }
 .nav-backdrop{display:none}
 .nav-close{display:none}
 @media(max-width:819px){
+ /* Backdrop is appended to body by app.js: above bottom-nav (100),
+    below the drawer (nav.main 110 inside header raised to 115). */
  .nav-backdrop{display:block;position:fixed;inset:0;background:rgba(4,24,17,.55);
-  z-index:100;opacity:0;pointer-events:none;transition:opacity .25s ease}
+  z-index:105;opacity:0;pointer-events:none;transition:opacity .25s ease}
  .nav-backdrop.show{opacity:1;pointer-events:auto}
  body.nav-open{overflow:hidden}
  body.nav-open header.site{z-index:115}
