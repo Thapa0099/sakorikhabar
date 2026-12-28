@@ -381,3 +381,38 @@ html[data-theme="dark"] .card .job-meta dd{color:#e8f1ea}
 html[data-theme="dark"] .card .job-meta .meta-last{background:linear-gradient(180deg,#3a1717,#2c1212);border-color:#6b2222}
 html[data-theme="dark"] .card .job-meta .meta-last dt{color:#fca5a5}
 html[data-theme="dark"] .card .job-meta .meta-last dd{color:#f87171}
+
+/* ===== Mobile layout fix: tables, card meta boxes, page overflow =====
+   Wide tables used to push past the phone screen (cut text, stray
+   vertical border mid-screen). Tables now sit in a .table-wrap that
+   scrolls sideways inside the page; the page itself never does. */
+html{overflow-x:clip}
+body{overflow-x:clip;max-width:100%}
+img,video,iframe,svg{max-width:100%}
+.grid>*,.strip>*,.footgrid>*,.tile-grid>*{min-width:0}
+.article a,.card a,footer.site a{overflow-wrap:anywhere}
+.table-wrap{overflow-x:auto;overflow-y:hidden;max-width:100%;margin:14px 0;
+ border:1px solid var(--border);border-radius:12px;background:var(--surface);
+ -webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.table-wrap table{margin:0;width:100%;border-collapse:collapse}
+.table-wrap.cols-3 table{min-width:520px}
+.table-wrap.cols-4 table{min-width:640px}
+.table-wrap.cols-5 table{min-width:760px}
+.table-wrap th,.table-wrap td{border:0;border-bottom:1px solid var(--border);
+ border-right:1px solid var(--border);vertical-align:top;overflow-wrap:break-word}
+.table-wrap th:last-child,.table-wrap td:last-child{border-right:0}
+.table-wrap tr:last-child td{border-bottom:0}
+@media(max-width:640px){
+ .table-wrap th,.table-wrap td{padding:8px 10px;font-size:14.5px;line-height:1.5}
+ .article{padding:20px 16px}
+}
+/* Card meta boxes: 2x2 inside cards so Location / Qualification /
+   Posts / Last Date are never squeezed or cut. Only when the card
+   itself is wide enough do the four boxes sit in one row. */
+.card{container-type:inline-size}
+.card .job-meta{grid-template-columns:repeat(2,minmax(0,1fr))}
+.card .job-meta div{min-width:0}
+.card .job-meta dt,.card .job-meta dd{overflow-wrap:break-word}
+@container (min-width:520px){
+ .card .job-meta{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
