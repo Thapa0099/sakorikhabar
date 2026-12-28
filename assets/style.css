@@ -62,3 +62,9 @@ details.faq summary{font-weight:800;cursor:pointer}
 .official-strip{display:flex;flex-wrap:wrap;gap:10px}.official-strip a{background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-weight:700}
 .newsletter{background:linear-gradient(135deg,#10251f,#075e4a);color:#fff;border-radius:20px;padding:26px}
 @media(max-width:560px){.job-meta{grid-template-columns:1fr 1fr}.trending .card{min-width:240px}}
+
+.lang-toggle{display:flex;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:3px;gap:2px}
+.lang-toggle button{border:0;background:transparent;color:#fff;font:inherit;font-weight:800;font-size:14px;padding:6px 12px;border-radius:999px;cursor:pointer}
+.lang-toggle button.active{background:#fff;color:var(--green)}
+.brandrow{flex-wrap:wrap}
+[data-lang][hidden]{display:none!important}
