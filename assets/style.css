@@ -46,7 +46,8 @@ footer.site a{color:#fff}.footgrid{display:grid;gap:22px}@media(min-width:760px)
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .sample{border:2px dashed var(--red)}
 
-.trending{display:flex;gap:12px;overflow-x:auto;padding:4px 2px 14px;scroll-snap-type:x mandatory}
+.trending{display:flex;gap:12px;overflow-x:auto;padding:4px 2px 14px;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.trending::-webkit-scrollbar{display:none}
 .trending .card{min-width:280px;max-width:320px;scroll-snap-align:start}
 .card-img{width:100%;height:auto;aspect-ratio:1200/630;object-fit:cover;border-radius:12px;margin-bottom:12px;background:#e6f4ef}
 .job-meta{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
@@ -123,17 +124,18 @@ html[data-theme="dark"] .pill-btn.active{background:#1e3a2c}
 .job-card{display:flex;flex-direction:column;padding:14px}
 .card-media{position:relative}
 .card-media .card-img{margin-bottom:10px;display:block}
-.deadline-badge{position:absolute;left:10px;bottom:20px;color:#fff;font-weight:800;font-size:13px;
- padding:5px 11px;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+.deadline-badge{color:#fff;font-weight:800;font-size:13px;line-height:1.35;
+ padding:4px 11px;border-radius:999px;white-space:nowrap}
 .deadline-badge.urgent{background:var(--red2)}
 .deadline-badge.soon{background:#d97706}
 .deadline-badge.open{background:var(--green2)}
 .deadline-badge.closed{background:#5b6b62}
-.save-btn{position:absolute;right:10px;top:10px;background:rgba(255,255,255,.94);color:#17211c;border:0;
- border-radius:999px;padding:8px 13px;font-weight:800;cursor:pointer;min-height:40px;font-size:14px;
- box-shadow:0 4px 14px rgba(0,0,0,.22)}
-.save-btn.saved{background:var(--gold);color:#3a2c00}
-.chip-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:2px}
+.save-btn{margin-left:auto;background:var(--surface2);color:var(--text);border:1.5px solid var(--border);
+ border-radius:999px;padding:7px 13px;font-weight:800;cursor:pointer;min-height:40px;font-size:14px;
+ display:inline-flex;align-items:center;gap:5px;font-family:inherit}
+.save-btn:hover{border-color:var(--gold)}
+.save-btn.saved{background:var(--gold);border-color:var(--gold);color:#3a2c00}
+.chip-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:2px}
 .tag.loc{background:#eef2ff;color:#3730a3}
 .job-card .excerpt{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .card-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:auto!important;
@@ -152,7 +154,8 @@ html[data-theme="dark"] .pill-btn.active{background:#1e3a2c}
 .modal-head h2{margin:0;font-size:22px}
 .modal-close{background:var(--surface2);color:var(--text);border:0;border-radius:999px;width:44px;height:44px;
  font-size:18px;cursor:pointer}
-.modal-search{margin:14px 0;border-radius:999px;padding:13px 18px}
+.modal-search{margin:14px 0 8px;border-radius:999px;padding:13px 18px}
+.modal-note{color:var(--muted);font-size:14px;margin:0 0 12px}
 .modal-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 @media(max-width:480px){.modal-grid{grid-template-columns:1fr}}
 .modal-tile{background:var(--surface2);color:var(--text);border:1px solid var(--border);border-radius:14px;

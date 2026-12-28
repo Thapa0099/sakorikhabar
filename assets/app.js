@@ -71,13 +71,13 @@ function card(p){
   var badge=dl?'<span class="deadline-badge '+dl.cls+'">'+esc(dl.label)+'</span>':'';
   return '<article class="card job-card">'
     +'<div class="card-media"><img class="card-img" src="'+pre+esc(p.image)+'" alt="'
-    +esc(pick(p,'tag'))+' — SakoriKhabar" width="1200" height="630" loading="lazy">'+badge
+    +esc(pick(p,'tag'))+' — SakoriKhabar" width="1200" height="630" loading="lazy"></div>'
+    +'<div class="chip-row"><span class="tag">'+esc(pick(p,'tag'))+'</span>'
+    +'<span class="tag loc">📍 '+esc(pick(p,'location'))+'</span>'+badge
     +'<button type="button" class="save-btn'+(on?' saved':'')+'" data-save="'+esc(p.id)
     +'" aria-pressed="'+on+'" aria-label="'+esc(T('চাকৰি সংৰক্ষণ কৰক','Save this job'))
     +'"><span aria-hidden="true">🔖</span><span class="save-label">'
     +esc(on?T('সংৰক্ষিত','Saved'):T('সংৰক্ষণ কৰক','Save'))+'</span></button></div>'
-    +'<div class="chip-row"><span class="tag">'+esc(pick(p,'tag'))+'</span>'
-    +'<span class="tag loc">📍 '+esc(pick(p,'location'))+'</span></div>'
     +'<h3><a href="'+pre+esc(p.url)+'">'+esc(pick(p,'title'))+'</a></h3>'
     +'<p class="excerpt">'+esc(pick(p,'summary'))+'</p>'
     +'<dl class="job-meta"><div><dt>'+T('পদ / ধৰণ','Posts / Type')+'</dt><dd>'+esc(pick(p,'vacancies'))
@@ -184,10 +184,16 @@ var QUALS=[['10th','দশম শ্ৰেণী উত্তীৰ্ণ','10th
 var CATS=[['apsc','APSC','APSC'],['adre','ADRE','ADRE'],['police','অসম আৰক্ষী','Assam Police'],
  ['teacher','শিক্ষক','Teacher'],['health','স্বাস্থ্য','Health'],['bank-railway','বেংক আৰু ৰেলৱে','Bank & Railway'],
  ['schemes','চৰকাৰী আঁচনি','Govt Schemes'],['news','খবৰ / গাইড','News / Guides']];
+/* Modal counts = live (open) posts only: guides/articles have no last
+   date and expired posts are closed, so neither inflates the numbers.
+   'All Assam' / 'Any qualification' count every live post and act as
+   clear-filter tiles; a district/qualification count includes statewide
+   ('all') / any-qualification live posts, matching the filter itself. */
 function countFor(kind,val){
   return posts.filter(function(p){
-    if(kind==='district')return p.district===val||p.district==='all';
-    if(kind==='qual')return p.qualification===val||p.qualification==='any';
+    if(!isOpen(p))return false;
+    if(kind==='district')return val==='all'||p.district===val||p.district==='all';
+    if(kind==='qual')return val==='any'||p.qualification===val||p.qualification==='any';
     return p.category===val;
   }).length;
 }
@@ -199,8 +205,9 @@ function openModal(kind){
     :T('বিভাগ বাছনি কৰক','Choose a category');
   var tiles=data.map(function(d){
     var n=countFor(kind,d[0]);
+    var v=(kind==='district'&&d[0]==='all')||(kind==='qual'&&d[0]==='any')?'':d[0];
     return '<button type="button" class="modal-tile" data-modal-kind="'+kind+'" data-modal-val="'
-      +esc(d[0])+'"><span>'+esc(T(d[1],d[2]))+'</span><b>'+n+' '+T('পোষ্ট','posts')+'</b></button>';
+      +esc(v)+'"><span>'+esc(T(d[1],d[2]))+'</span><b>'+n+' '+T('live পোষ্ট','live posts')+'</b></button>';
   }).join('');
   var wrap=document.createElement('div');
   wrap.className='modal-backdrop';wrap.id='sakori-modal';
@@ -209,6 +216,8 @@ function openModal(kind){
     +'<button type="button" class="modal-close" aria-label="'+esc(T('বন্ধ কৰক','Close'))+'">✕</button></div>'
     +'<input type="search" class="modal-search" placeholder="'+esc(T('বিচাৰক…','Search…'))
     +'" aria-label="'+esc(T('বিচাৰক','Search'))+'">'
+    +'<p class="modal-note">'+esc(T('সংখ্যাবোৰ কেৱল live (খোলা) পোষ্টৰ; গাইড গণনা কৰা নহয়।',
+      'Counts show live (open) posts only; guides are not counted.'))+'</p>'
     +'<div class="modal-grid">'+tiles+'</div>'
     +'<button type="button" class="modal-clear" data-modal-kind="'+kind+'" data-modal-val="">'
     +esc(T('সকলো দেখুৱাওক (filter আঁতৰাওক)','Show all (clear filter)'))+'</button></div>';

@@ -227,7 +227,7 @@ window.SAKORI_POSTS=[
     "locationEn": "All Assam",
     "vacanciesEn": "Guide",
     "lastDateEn": "—",
-    "tagEn": "সাৱধানতা"
+    "tagEn": "Awareness"
   },
   {
     "id": "orunodoi-schemes",
@@ -250,7 +250,7 @@ window.SAKORI_POSTS=[
     "locationEn": "All Assam",
     "vacanciesEn": "Guide",
     "lastDateEn": "—",
-    "tagEn": "চৰকাৰী আঁচনি"
+    "tagEn": "Govt Schemes"
   },
   {
     "id": "exam-lifecycle",
